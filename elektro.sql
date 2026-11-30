@@ -7,3 +7,5 @@ SELECT * FROM produkty WHERE marka IN('SONY','JBL', 'Bose') AND cena_netto BETWE
 SELECT id_zamowienia, data_zamowienia, metoda_platnosci FROM zamowienia WHERE status = 'anulowane' AND data_zamowienia >= '2025-01-01' AND data_zamowienia < '2026-01-01' ORDER BY data_zamowienia DESC;
 SELECT DISTINCT miasto FROM klienci ORDER BY miasto ASC;
 SELECT kod_produktu, nazwa, data_dodania FROM produkty WHERE stan_magazynowy = 0 AND aktywny = 1
+Część 2
+SELECT imie || ' ' || UPPER(nazwisko) AS klient FROM klienci ORDER BY id_klienta ASC LIMIT 20;
