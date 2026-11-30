@@ -9,3 +9,7 @@ SELECT DISTINCT miasto FROM klienci ORDER BY miasto ASC;
 SELECT kod_produktu, nazwa, data_dodania FROM produkty WHERE stan_magazynowy = 0 AND aktywny = 1
 Część 2
 SELECT imie || ' ' || UPPER(nazwisko) AS klient FROM klienci ORDER BY id_klienta ASC LIMIT 20;
+SELECT nazwa, LENGTH(nazwa) AS dlugosc FROM produkty WHERE LENGTH(nazwa) > 25 ORDER BY dlugosc DESC;
+SELECT LOWER(CONCAT(SUBSTRING(imie, 1, 1), nazwisko)) AS login FROM klienci LIMIT 15;
+SELECT SUBSTRING_INDEX(email, '@', -1) AS domena,COUNT(*) AS liczba_klientow FROM klienci GROUP BY domena ORDER BY liczba_klientow DESC;
+SELECT id_produktu, kod_produktu, SUBSTRING(kod_produktu, 1, 3) AS przedrostek, CAST(SUBSTRING_INDEX(kod_produktu, '-', -1) AS UNSIGNED) AS numer FROM produkty ORDER BY id_produktu ASC LIMIT 20;
