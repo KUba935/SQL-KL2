@@ -14,3 +14,5 @@ SELECT LOWER(CONCAT(SUBSTRING(imie, 1, 1), nazwisko)) AS login FROM klienci LIMI
 SELECT SUBSTRING_INDEX(email, '@', -1) AS domena,COUNT(*) AS liczba_klientow FROM klienci GROUP BY domena ORDER BY liczba_klientow DESC;
 SELECT id_produktu, kod_produktu, SUBSTRING(kod_produktu, 1, 3) AS przedrostek, CAST(SUBSTRING_INDEX(kod_produktu, '-', -1) AS UNSIGNED) AS numer FROM produkty ORDER BY id_produktu ASC LIMIT 20;
 SELECT id_produktu, nazwa, LOWER(REPLACE(nazwa, ' ', '-')) AS slug FROM produkty ORDER BY id_produktu ASC LIMIT 10;
+SELECT id_zamowienia, data_zamowienia, uwagi FROM zamowienia WHERE uwagi LIKE '%faktur%';
+SELECT LPAD(id_klienta '6', '0') AS numer_klienta, imie, nazwisko FROM klienci WHERE id_klienta BETWEEN 1 AND 12
