@@ -16,3 +16,21 @@ SELECT id_produktu, kod_produktu, SUBSTRING(kod_produktu, 1, 3) AS przedrostek, 
 SELECT id_produktu, nazwa, LOWER(REPLACE(nazwa, ' ', '-')) AS slug FROM produkty ORDER BY id_produktu ASC LIMIT 10;
 SELECT id_zamowienia, data_zamowienia, uwagi FROM zamowienia WHERE uwagi LIKE '%faktur%';
 SELECT LPAD(id_klienta '6', '0') AS numer_klienta, imie, nazwisko FROM klienci WHERE id_klienta BETWEEN 1 AND 12
+SELECT id_klienta, CONCAT(UPPER(LEFT(imie, 1)), '.', UPPER(LEFT(nazwisko, 1)), '.') AS inicjaly, UPPER(LEFT(miasto, 3)) AS miasto FROM klienci WHERE id_klienta BETWEEN 1 AND 10;
+SELECT imie, nazwisko, CONCAT_WS(', ', kod_pocztowy, miasto) AS adres FROM klienci WHERE nazwisko LIKE '%ska' AND miasto = 'Warszawa';
+Część 3
+SELECT nazwa, cena_netto, ROUND(cena_netto * 1.23, 2) AS cena_brutto, ROUND(cena_netto * 0.23, 2) AS VAT FROM produkty ORDER BY cena_netto LIMIT 15;
+SELECT nazwa, CEIL(cena_netto * 1.23) AS cena_brutto_ceil, FLOOR(cena_netto * 1.23) AS cena_brutto_floor FROM produkty ORDER BY cena_netto DESC LIMIT 15;
+SELECT id_pozycji, id_zamowienia, ilosc, cena_jednostkowa, rabat_proc, ROUND(ilosc * cena_jednostkowa * (1 - rabat_proc / 100), 2) AS wartosc_po_rabacie FROM pozycje_zamowien WHERE id_zamowienia = 100;
+SELECT pz.id_pozycji, p.nazwa, pz.cena_jednostkowa, p.cena_netto, ABS(pz.cena_jednostkowa - p.cena_netto) AS roznica FROM pozycje_zamowien pz JOIN produkty p ON p.id_produktu = pz.id_produktu ORDER BY roznica DESC LIMIT 10;
+SELECT nazwa, ROUND(cena_netto * 1.23 / 12, 2) AS rata_miesieczna FROM produkty WHERE cena_netto > 1000 ORDER BY rata_miesieczna DESC;
+SELECT imie, nazwisko, pensja, pensja * 12 AS pensja_roczna, ROUND(pensja * 1.07) AS pensja_po_podwyzce, MOD(pensja, 1000) AS reszta FROM pracownicy;
+SELECT nazwa, ROUND(SQRT(cena_netto), 2) AS pierwiastek, POWER(cena_netto, 2) AS cena_do_kwadratu FROM produkty WHERE id_kategorii = 15;
+SELECT id_pozycji, id_zamowienia, ilosc, cena_jednostkowa, rabat_proc, ROUND(ilosc * cena_jednostkowa * rabat_proc / 100, 2) AS kwota_rabatu FROM pozycje_zamowien WHERE id_zamowienia BETWEEN 1 AND 200 AND rabat_proc > 0 ORDER BY kwota_rabatu DESC LIMIT 15;
+Część 4
+SELECT YEAR(data_zamowienia) AS rok, COUNT(*) AS liczba_zamowien FROM zamowienia GROUP BY YEAR(data_zamowienia) ORDER BY rok;
+SELECT imie, nazwisko, data_urodzenia, TIMESTAMPDIFF(YEAR, data_urodzenia, '2026-11-23') AS wiek FROM klienci WHERE TIMESTAMPDIFF(YEAR, data_urodzenia, '2026-11-23') > 65 ORDER BY wiek DESC;
+SELECT metoda_platnosci, ROUND(AVG(DATEDIFF(data_wysylki, data_zamowienia)), 2) AS sredni_czas_wysylki FROM zamowienia WHERE data_wysylki IS NOT NULL GROUP BY metoda_platnosci;
+SELECT id_zamowienia, DATE_FORMAT(data_zamowienia, '%d.%m.%Y %H:%i') AS data_sformatowana, status FROM zamowienia WHERE data_zamowienia >= '2026-11-01' AND data_zamowienia < '2026-12-01' ORDER BY data_zamowienia;
+SELECT ELT(WEEKDAY(data_zamowienia) + 1, 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela') AS dzien_tygodnia, COUNT(*) AS liczba_zamowien FROM zamowienia GROUP BY WEEKDAY(data_zamowienia) ORDER BY WEEKDAY(data_zamowienia);
+SELECT COUNT(*) AS liczba_zamowien FROM zamowienia WHERE WEEKDAY(data_zamowienia) IN (5, 6) AND TIME(data_zamowienia) > '20:00:00';
